@@ -42,6 +42,12 @@ else()
   if(EMSCRIPTEN)
     list(APPEND PJ_WARNING_FLAGS -Wno-error)
   endif()
+  # AppleClang (unofficial macOS build): the strict warning set was tuned for
+  # GCC/CI and has never been compiled with Clang. Keep warnings visible but
+  # non-fatal rather than fixing the fallout one-by-one on a non-CI platform.
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+    list(APPEND PJ_WARNING_FLAGS -Wno-error)
+  endif()
 endif()
 
 # ---------------------------------------------------------------------------
